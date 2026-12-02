@@ -126,19 +126,28 @@ int main()
             }
         }
 
-        Rectangle Source = {
-            Character_frame * Character_frame_width,
-            0,
-            Facing_right ? (float)Character_frame_width : -(float)Character_frame_width,
-            Character_frame_height
-        };
-        
         if (IsTextureValid(Character))
         {
+            Rectangle Source = {
+                Facing_right
+                    ? Character_frame * Character_frame_width + 18
+                    : Character_frame * Character_frame_width + 33,
+                20,
+                Facing_right ? 15.0f : -15.0f,
+                26
+            };
+
+            Rectangle Destination = {
+                Hitbox.x,
+                Hitbox.y,
+                Cell_size,
+                Cell_size
+            };
+
             DrawTexturePro(
                 Character,
                 Source,
-                Hitbox,
+                Destination,
                 (Vector2){0, 0},
                 0,
                 WHITE
