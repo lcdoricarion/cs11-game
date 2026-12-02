@@ -129,9 +129,7 @@ int main()
         if (IsTextureValid(Character))
         {
             Rectangle Source = {
-                Facing_right
-                    ? Character_frame * Character_frame_width + 18
-                    : Character_frame * Character_frame_width + 33,
+                Character_frame * Character_frame_width + 18,
                 20,
                 Facing_right ? 15.0f : -15.0f,
                 26
