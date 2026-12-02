@@ -21,9 +21,56 @@ int main()
     // Game grid
     int Grid[20][10] = {0};
 
+    //Hitbox
+    Rectangle Hitbox = {285, 640, 30, 30};
+
+    float Velocity_y = 0;
+    float Gravity = 2000.0f;
+    float Jump_force = -400.0f;
+
+    bool On_ground = true;
+
     // Main game loop
     while (!WindowShouldClose())
     {
+
+        float Delta_time = GetFrameTime();
+
+             // Horizontal movement: one cell per key press
+        if (IsKeyPressed(KEY_A))
+            Hitbox.x -= Cell_size;
+
+        if (IsKeyPressed(KEY_D))
+            Hitbox.x += Cell_size;
+
+        // Grid boundaries
+        float Min_x = Grid_x;
+        float Max_x = Grid_x + (Columns * Cell_size) - Hitbox.width;
+
+        if (Hitbox.x < Min_x) Hitbox.x = Min_x;
+        if (Hitbox.x > Max_x) Hitbox.x = Max_x;
+
+        // Jump
+        if (IsKeyPressed(KEY_W) && On_ground)
+        {
+            Velocity_y = Jump_force;
+            On_ground = false;
+        }
+
+        // Gravity
+        Velocity_y += Gravity * Delta_time;
+        Hitbox.y += Velocity_y * Delta_time;
+
+        // Ground collision
+        float Ground_y = Grid_y + (Rows * Cell_size) - Hitbox.height;
+
+        if (Hitbox.y >= Ground_y)
+        {
+            Hitbox.y = Ground_y;
+            Velocity_y = 0;
+            On_ground = true;
+        }
+
         BeginDrawing();
 
         ClearBackground(BLACK);
@@ -50,6 +97,11 @@ int main()
                 );
             }
         }
+
+
+        DrawRectangleRec(Hitbox, BLANK);
+
+        DrawRectangleLinesEx(Hitbox, 2, RED);
 
         EndDrawing();
     }
