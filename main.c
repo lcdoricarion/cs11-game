@@ -18,6 +18,10 @@ int main()
 
     int Grid[20][10] = {0};
 
+<<<<<<< HEAD
+    //Hitbox
+=======
+>>>>>>> 4f744b4b37577ff6b7b860e395f784ab3456e265
     Rectangle Hitbox = {285, 640, 30, 30};
 
     float Velocity_y = 0;
@@ -26,11 +30,21 @@ int main()
 
     bool On_ground = true;
 
+<<<<<<< HEAD
+    // Main game loop
+    while (!WindowShouldClose())
+    {
+
+        float Delta_time = GetFrameTime();
+
+             // Horizontal movement: one cell per key press
+=======
     while (!WindowShouldClose())
     {
         float Delta_time = GetFrameTime();
 
         // Horizontal movement: one cell per key press
+>>>>>>> 4f744b4b37577ff6b7b860e395f784ab3456e265
         if (IsKeyPressed(KEY_A))
             Hitbox.x -= Cell_size;
 
@@ -92,8 +106,14 @@ int main()
             }
         }
 
+<<<<<<< HEAD
+
+        DrawRectangleRec(Hitbox, BLANK);
+
+=======
         // Draw character hitbox
         DrawRectangleRec(Hitbox, BLANK);
+>>>>>>> 4f744b4b37577ff6b7b860e395f784ab3456e265
         DrawRectangleLinesEx(Hitbox, 2, RED);
 
         EndDrawing();
