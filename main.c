@@ -1,4 +1,3 @@
-
 #include "raylib.h"
 
 int main()
@@ -9,6 +8,27 @@ int main()
     InitWindow(Window_width, Window_height, "Modified Tetris");
     SetTargetFPS(60);
 
+    //Sprite implementation
+    Texture2D Character = LoadTexture(
+        TextFormat("%s/sprites/cs11_cv2.png", GetApplicationDirectory())
+    );
+    if (!IsTextureValid(Character))
+    {
+        Character = LoadTexture("sprites/cs11_cv2.png");
+    }
+    if (!IsTextureValid(Character))
+    {
+        TraceLog(LOG_ERROR, "Character sprite not found. Tried: %s/sprites/cs11_cv2.png", GetApplicationDirectory());
+    }
+
+    const int Character_frame_width = 50;
+    const int Character_frame_height = 50;
+    const int Character_frame_count = 16;
+    float Animation_time = 0.0f;
+    int Character_frame = 0;
+    bool Facing_right = true;
+
+    //Grid implementation
     const int Rows = 20;
     const int Columns = 10;
     const int Cell_size = 30;
@@ -18,10 +38,7 @@ int main()
 
     int Grid[20][10] = {0};
 
-<<<<<<< HEAD
     //Hitbox
-=======
->>>>>>> 4f744b4b37577ff6b7b860e395f784ab3456e265
     Rectangle Hitbox = {285, 640, 30, 30};
 
     float Velocity_y = 0;
@@ -30,7 +47,6 @@ int main()
 
     bool On_ground = true;
 
-<<<<<<< HEAD
     // Main game loop
     while (!WindowShouldClose())
     {
@@ -38,18 +54,22 @@ int main()
         float Delta_time = GetFrameTime();
 
              // Horizontal movement: one cell per key press
-=======
-    while (!WindowShouldClose())
-    {
-        float Delta_time = GetFrameTime();
-
-        // Horizontal movement: one cell per key press
->>>>>>> 4f744b4b37577ff6b7b860e395f784ab3456e265
-        if (IsKeyPressed(KEY_A))
+             if (IsKeyPressed(KEY_A)) {
             Hitbox.x -= Cell_size;
+                 Facing_right = false;
+             }
 
-        if (IsKeyPressed(KEY_D))
+             if (IsKeyPressed(KEY_D)) {
             Hitbox.x += Cell_size;
+                 Facing_right = true;
+             }
+
+             Animation_time += Delta_time;
+             if (Animation_time >= 0.1f)
+             {
+                 Animation_time -= 0.1f;
+                 Character_frame = (Character_frame + 1) % Character_frame_count;
+             }
 
         // Grid boundaries
         float Min_x = Grid_x;
@@ -106,18 +126,33 @@ int main()
             }
         }
 
-<<<<<<< HEAD
-
-        DrawRectangleRec(Hitbox, BLANK);
-
-=======
-        // Draw character hitbox
-        DrawRectangleRec(Hitbox, BLANK);
->>>>>>> 4f744b4b37577ff6b7b860e395f784ab3456e265
-        DrawRectangleLinesEx(Hitbox, 2, RED);
+        Rectangle Source = {
+            Character_frame * Character_frame_width,
+            0,
+            Facing_right ? (float)Character_frame_width : -(float)Character_frame_width,
+            Character_frame_height
+        };
+        
+        if (IsTextureValid(Character))
+        {
+            DrawTexturePro(
+                Character,
+                Source,
+                Hitbox,
+                (Vector2){0, 0},
+                0,
+                WHITE
+            );
+        }
+        else
+        {
+            DrawRectangleRec(Hitbox, SKYBLUE);
+        }
 
         EndDrawing();
     }
+
+    UnloadTexture(Character);
 
     CloseWindow();
 
