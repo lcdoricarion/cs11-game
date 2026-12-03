@@ -35,7 +35,7 @@ int main()
     const int Columns = 10;
     const int Cell_size = 65;
     const float Cell_scale = Cell_size / 30.0f;
-    const float Character_draw_scale = 1.5f;
+    const float Character_draw_scale = 1.7f;
     const float Character_draw_height = Cell_size * Character_draw_scale;
 
     const int Grid_x = (Window_width - Columns * Cell_size) / 2;
