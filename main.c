@@ -55,7 +55,7 @@ int main() {
 
     //Grid implementation
     const int Rows = 20;
-    const int Columns = 11;
+    const int Columns = 10;
     const int Cell_size = 40;
     const float Cell_scale = Cell_size / 40.0f;
     const float Character_draw_scale = 1.7f;
