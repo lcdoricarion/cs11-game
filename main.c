@@ -22,8 +22,8 @@ void Clear_full_rows(int [20][10]);
 
 int main()
 {
-    const int Window_width = 1200;
-    const int Window_height = 1400;
+    const int Window_width = 800;
+    const int Window_height = 900;
 
     InitWindow(Window_width, Window_height, "Modified Tetris");
     SetTargetFPS(60);
@@ -53,8 +53,8 @@ int main()
     //Grid implementation
     const int Rows = 20;
     const int Columns = 10;
-    const int Cell_size = 65;
-    const float Cell_scale = Cell_size / 30.0f;
+    const int Cell_size = 40;
+    const float Cell_scale = Cell_size / 40.0f;
     const float Character_draw_scale = 1.7f;
     const float Character_draw_height = Cell_size * Character_draw_scale;
 
