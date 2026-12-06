@@ -22,8 +22,8 @@ void Clear_full_rows(int [20][10]);
 
 int main()
 {
-    const int Window_width = 600;
-    const int Window_height = 800;
+    const int Window_width = 1200;
+    const int Window_height = 1400;
 
     InitWindow(Window_width, Window_height, "Modified Tetris");
     SetTargetFPS(60);
@@ -44,6 +44,8 @@ int main()
     const int Character_frame_width = 50;
     const int Character_frame_height = 50;
     const int Character_frame_count = 16;
+    const float Character_sprite_width = 15.0f;
+    const float Character_sprite_height = 26.0f;
     float Animation_time = 0.0f;
     int Character_frame = 0;
     int Facing_right = 1;
@@ -51,10 +53,13 @@ int main()
     //Grid implementation
     const int Rows = 20;
     const int Columns = 10;
-    const int Cell_size = 30;
+    const int Cell_size = 65;
+    const float Cell_scale = Cell_size / 30.0f;
+    const float Character_draw_scale = 1.7f;
+    const float Character_draw_height = Cell_size * Character_draw_scale;
 
-    const int Grid_x = 150;
-    const int Grid_y = 100;
+    const int Grid_x = (Window_width - Columns * Cell_size) / 2;
+    const int Grid_y = (Window_height - Rows * Cell_size) / 2;
 
     int Grid[20][10] = {0};
 
@@ -66,11 +71,16 @@ int main()
     int Game_over = 0;
 
     //Hitbox
-    Rectangle Hitbox = {285, 640, 30, 30};
+    Rectangle Hitbox = {
+        Grid_x + (Columns * Cell_size - Cell_size) / 2.0f,
+        Grid_y + (Rows - 2) * Cell_size,
+        Cell_size,
+        Cell_size
+    };
 
     float Velocity_y = 0;
-    float Gravity = 2000.0f;
-    float Jump_force = -400.0f;
+    float Gravity = 2000.0f * Cell_scale;
+    float Jump_force = -400.0f * Cell_scale;
 
     int On_ground = 1;
 
@@ -214,17 +224,18 @@ int main()
         if (IsTextureValid(Character))
         {
             Rectangle Source = {
-                Character_frame * Character_frame_width + 18,
+                Character_frame * Character_frame_width +18,
                 20,
-                Facing_right ? 15.0f : -15.0f,
-                26
+                Facing_right ? Character_sprite_width : -Character_sprite_width,
+                Character_sprite_height
             };
 
+            float Draw_width = Character_draw_height * Character_sprite_width / Character_sprite_height;
             Rectangle Destination = {
-                Hitbox.x,
-                Hitbox.y,
-                Cell_size,
-                Cell_size
+                Hitbox.x + (Hitbox.width - Draw_width) / 2,
+                Hitbox.y + Hitbox.height - Character_draw_height,
+                Draw_width,
+                Character_draw_height
             };
 
             DrawTexturePro(
