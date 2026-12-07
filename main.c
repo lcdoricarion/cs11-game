@@ -390,3 +390,22 @@ Texture2D LoadSprite(const char relativePath[]) // sprite loading function
     }
     return tex;
 }
+int Check_grid_collision(Rectangle Hitbox, int Grid[20][10], int Grid_x, int Grid_y, int Cell_size)
+{
+    const float inset = 2.0f;
+    int left_col = (int)((Hitbox.x + inset - Grid_x) / Cell_size);
+    int right_col = (int)((Hitbox.x + Hitbox.width - inset - Grid_x) / Cell_size);
+    int top_row = (int)((Hitbox.y + inset - Grid_y) / Cell_size);
+    int bottom_row = (int)((Hitbox.y + Hitbox.height - inset - Grid_y) / Cell_size);
+    
+    for(int r = top_row; r <= bottom_row; r++){
+        for(int c = left_col; c <= right_col; c++){
+            if(r >= 0 && r < 20 && c >= 0 && c < 10){
+                if(Grid[r][c] !=0)
+                    return 1;
+            }
+        }
+    }
+    return 0;
+}
+
