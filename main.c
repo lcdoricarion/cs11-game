@@ -471,37 +471,22 @@ Texture2D LoadSprite(const char relativePath[]) // sprite loading function
     }
     return tex;
 }
-int Check_grid_collision(Rectangle Hitbox, int Grid[20][10], int Grid_x, int Grid_y, int Cell_size, Rectangle *Collided_block)
+int Check_grid_collision(Rectangle Hitbox, int Grid[20][10], int Grid_x, int Grid_y, int Cell_size)
 {
-    const float inset_x = 2.0f;
-    const float inset_y = 1.0f;
-
-    int Left_col = (int)((Hitbox.x + inset_x - Grid_x) / Cell_size);
-    int Right_col = (int)((Hitbox.x + Hitbox.width - inset_x - Grid_x) / Cell_size);
-    int Top_row = (int)((Hitbox.y + inset_y - Grid_y) / Cell_size);
-    int Bottom_row = (int)((Hitbox.y + Hitbox.height - inset_y - Grid_y) / Cell_size);
+    const float inset = 2.0f;
+    int left_col = (int)((Hitbox.x + inset - Grid_x) / Cell_size);
+    int right_col = (int)((Hitbox.x + Hitbox.width - inset - Grid_x) / Cell_size);
+    int top_row = (int)((Hitbox.y + inset - Grid_y) / Cell_size);
+    int bottom_row = (int)((Hitbox.y + Hitbox.height - inset - Grid_y) / Cell_size);
     
-    for(int row = Top_row; row <= Bottom_row; row++)
-    {
-        for(int column = Left_col; column <= Right_col; column++)
-        {
-            if(row >= 0 && row < 20 && column >= 0 && column < 10)
-            {
-                if(Grid[row][column] !=0)
-                {
-                    if (Collided_block != 0)
-                    {
-                        //store actual rectangle of collided block
-                        Collided_block->x = Grid_x + column * Cell_size;
-                        Collided_block->y = Grid_y + row * Cell_size;
-                        Collided_block->width = Cell_size;
-                        Collided_block->height = Cell_size;
-                    }
-                return 1;   
-                }
-
+    for(int r = top_row; r <= bottom_row; r++){
+        for(int c = left_col; c <= right_col; c++){
+            if(r >= 0 && r < 20 && c >= 0 && c < 10){
+                if(Grid[r][c] !=0)
+                    return 1;
             }
         }
     }
     return 0;
 }
+
